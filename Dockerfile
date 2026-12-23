@@ -1,5 +1,5 @@
-# Etapa 1: Build
-FROM node:20-alpine AS builder
+# Etapa 1 - Build
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -12,17 +12,17 @@ RUN yarn install --frozen-lockfile
 # Copia o resto do código
 COPY . .
 
-# Faz o build
+# Faz o build da aplicação
 RUN yarn build
 
-# Etapa 2: Produção
-FROM node:20-alpine AS runner
+# Etapa 2 - Produção
+FROM node:22-alpine AS runner
 
 WORKDIR /app
 
 ENV NODE_ENV=production
 
-# Copia apenas o necessário da etapa de build
+# Copia apenas o necessário
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
