@@ -41,7 +41,13 @@ export default function Header() {
           </nav>
 
           {/* Botão CTA Desktop */}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="/admin/login"
+              className="border border-white/40 text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:border-[#C9A227] hover:text-[#C9A227] transition-colors"
+            >
+              Entrar
+            </a>
             <a
               href="#doacoes"
               className="bg-[#C9A227] text-[#0A2540] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#b8911f] transition-colors"
@@ -74,6 +80,13 @@ export default function Header() {
                 {link.name}
               </a>
             ))}
+            <a
+              href="/admin/login"
+              onClick={() => setIsOpen(false)}
+              className="block text-white/90 hover:text-[#C9A227] py-2 text-base"
+            >
+              Entrar
+            </a>
             <a
               href="#doacoes"
               onClick={() => setIsOpen(false)}
