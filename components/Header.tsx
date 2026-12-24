@@ -7,13 +7,14 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: "Início", href: "#inicio" },
-    { name: "Sobre", href: "#sobre" },
-    { name: "O que Fazemos", href: "#o-que-fazemos" },
-    { name: "Biblioteca", href: "#biblioteca" },
-    { name: "Doações", href: "#doacoes" },
-    { name: "Contacto", href: "#contacto" },
-  ];
+  { name: "Início", href: "/#inicio" },
+  { name: "Sobre", href: "/#sobre" },
+  { name: "O que Fazemos", href: "/#o-que-fazemos" },
+  { name: "Actividades", href: "/actividades" },
+  { name: "Biblioteca", href: "/#biblioteca" },
+  { name: "Doações", href: "/#doacoes" },
+  { name: "Contacto", href: "/#contacto" },
+];
 
   return (
     <header className="fixed top-0 left-0 w-full bg-[#0A2540]/95 backdrop-blur-md z-50 border-b border-white/10">
