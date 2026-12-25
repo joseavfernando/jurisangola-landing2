@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export async function POST(req: Request) {
   try {
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
 
     // 1. Criar utilizador no Auth
     const { data: authData, error: authError } =
-      await supabaseAdmin.auth.admin.createUser({
+      await getSupabaseAdmin().auth.admin.createUser({
         email,
         password,
         email_confirm: true, // já fica confirmado
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
     const userId = authData.user.id;
 
     // 2. Actualizar o profile (o trigger já criou com role viewer)
-    const { error: profileError } = await supabaseAdmin
+    const { error: profileError } = await getSupabaseAdmin()
       .from("profiles")
       .update({
         full_name,
