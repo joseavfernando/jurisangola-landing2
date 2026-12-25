@@ -6,6 +6,8 @@ Plataforma oficial do **JúrisAngola**, um ecossistema digital de educação e d
 
 🌐 Site: [https://jurisangola-wine.vercel.app](https://jurisangola-wine.vercel.app)
 
+<img src="./app//public/image.png">
+
 ## Sobre o Projeto
 
 O **JúrisAngola** é uma plataforma criada para democratizar o acesso ao conhecimento jurídico através de:
@@ -56,6 +58,14 @@ O **JúrisAngola** é uma plataforma criada para democratizar o acesso ao conhec
 | `viewer`      | Acesso limitado                                       |
 
 Os cargos podem ser alterados em **Admin → Perfis**, sem recriar utilizadores. As permissões são definidas em `lib/auth.ts` e reforçadas pelas políticas RLS no Supabase.
+
+### Fluxo de criação de membros
+
+1. O admin acede a **Admin → Perfis**
+2. Clica em **Novo Membro**
+3. Define nome, email, palavra-passe e role
+4. O sistema cria o utilizador no Supabase Auth e o respectivo registo em `profiles`
+5. O membro já pode entrar no painel com as permissões do seu cargo
 
 ## Tecnologias
 
@@ -165,10 +175,14 @@ Tabelas utilizadas:
 | `books` | Livros da biblioteca |
 | `book_categories` | Categorias dos livros |
 | `activities` | Actividades e palestras |
+| `activity_images` | Imagens da galeria das actividades |
 | `donations` | Registos de intenções de doação |
 | `profiles` | Perfis dos utilizadores do admin (nome, cargo, departamento) |
 
-Storage: bucket `books`, com as pastas `files` (PDFs) e `covers` (capas), além das imagens das actividades.
+Storage buckets:
+
+- `books`, com as pastas `files` (PDFs) e `covers` (capas)
+- `activities`, com as imagens das actividades
 
 A autenticação do admin usa Supabase Auth com email e palavra-passe. Cada utilizador tem uma linha correspondente em `profiles`, que define o seu cargo.
 
@@ -196,6 +210,19 @@ O deploy é feito na [Vercel](https://vercel.com), ligado ao repositório do Git
 - Push ou merge na branch `main` faz deploy automático para produção
 - Branches e Pull Requests geram um link de preview para testar antes do merge
 - As variáveis de ambiente têm de estar configuradas na Vercel, em **Settings → Environment Variables**
+
+## Contribuição interna
+
+1. Cria ou usa uma branch de feature (ex.: `feature/actividade-imagens-e-doacoes`)
+2. Desenvolve e testa localmente com `yarn dev`
+3. Faz commits claros e descritivos
+4. Testa no preview da Vercel gerado pela branch
+5. Faz merge para a `main`
+6. O deploy para produção é automático via Vercel
+
+## Licença
+
+Uso interno do projecto JúrisAngola.
 
 ## Autor
 
