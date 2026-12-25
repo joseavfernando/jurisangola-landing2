@@ -65,9 +65,9 @@ export default function NewActivityPage() {
   };
 
   return (
-    <div className="p-8 max-w-3xl">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-3xl">
       {/* Header */}
-      <div className="mb-8">
+      <div className="mb-6 lg:mb-8">
         <Link
           href="/admin/activities"
           className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0A2540] mb-4 transition"
@@ -75,14 +75,14 @@ export default function NewActivityPage() {
           <ArrowLeft size={16} />
           Voltar às actividades
         </Link>
-        <h1 className="text-2xl font-bold text-[#0A2540]">Nova Actividade</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-[#0A2540]">Nova Actividade</h1>
         <p className="text-gray-500 text-sm mt-1">
           Preenche os dados da palestra ou evento
         </p>
       </div>
 
       {/* Formulário */}
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-100 p-6 space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-100 p-4 sm:p-6 space-y-5 sm:space-y-6">
         
         {/* Título */}
         <div>
@@ -95,7 +95,7 @@ export default function NewActivityPage() {
             required
             value={formData.title}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+            className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
             placeholder="Ex: Palestra sobre Direitos Fundamentais"
           />
         </div>
@@ -110,7 +110,7 @@ export default function NewActivityPage() {
             rows={4}
             value={formData.description}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent resize-none"
+            className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent resize-none"
             placeholder="Descreve brevemente a actividade..."
           />
         </div>
@@ -125,13 +125,13 @@ export default function NewActivityPage() {
             name="location"
             value={formData.location}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+            className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
             placeholder="Ex: Escola Secundária de Luanda"
           />
         </div>
 
         {/* Datas */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Data e Hora de Início *
@@ -142,7 +142,7 @@ export default function NewActivityPage() {
               required
               value={formData.start_date}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+              className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
             />
           </div>
 
@@ -155,7 +155,7 @@ export default function NewActivityPage() {
               name="end_date"
               value={formData.end_date}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+              className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
             />
           </div>
         </div>
@@ -183,18 +183,18 @@ export default function NewActivityPage() {
         )}
 
         {/* Botões */}
-        <div className="flex items-center gap-4 pt-4">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 sm:gap-4 pt-4">
           <button
             type="submit"
             disabled={loading}
-            className="bg-[#0A2540] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#0A2540]/90 transition disabled:opacity-60"
+            className="w-full sm:w-auto bg-[#0A2540] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#0A2540]/90 transition disabled:opacity-60"
           >
             {loading ? "A guardar..." : "Criar Actividade"}
           </button>
 
           <Link
             href="/admin/activities"
-            className="text-gray-500 hover:text-gray-700 text-sm font-medium"
+            className="text-gray-500 hover:text-gray-700 text-sm font-medium text-center sm:text-left py-2 sm:py-0"
           >
             Cancelar
           </Link>

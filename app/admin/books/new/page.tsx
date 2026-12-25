@@ -117,8 +117,8 @@ export default function NewBookPage() {
   };
 
   return (
-    <div className="p-8 max-w-3xl">
-      <div className="mb-8">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-3xl">
+      <div className="mb-6 lg:mb-8">
         <Link
           href="/admin/books"
           className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0A2540] mb-4 transition"
@@ -126,10 +126,10 @@ export default function NewBookPage() {
           <ArrowLeft size={16} />
           Voltar à biblioteca
         </Link>
-        <h1 className="text-2xl font-bold text-[#0A2540]">Novo Livro</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-[#0A2540]">Novo Livro</h1>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-100 p-6 space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-100 p-4 sm:p-6 space-y-5 sm:space-y-6">
         
         {/* Título */}
         <div>
@@ -140,7 +140,7 @@ export default function NewBookPage() {
             required
             value={formData.title}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
+            className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
             placeholder="Nome do livro ou material"
           />
         </div>
@@ -153,7 +153,7 @@ export default function NewBookPage() {
             name="author"
             value={formData.author}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
+            className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
           />
         </div>
 
@@ -165,19 +165,19 @@ export default function NewBookPage() {
             rows={4}
             value={formData.description}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] resize-none"
+            className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] resize-none"
           />
         </div>
 
         {/* Categoria + Ano */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Categoria</label>
             <select
               name="category_id"
               value={formData.category_id}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
+              className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
             >
               <option value="">Seleccionar categoria</option>
               {categories.map((cat) => (
@@ -195,7 +195,7 @@ export default function NewBookPage() {
               name="published_year"
               value={formData.published_year}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
+              className="w-full min-w-0 px-4 py-3 text-base rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
               placeholder="Ex: 2023"
             />
           </div>
@@ -209,7 +209,7 @@ export default function NewBookPage() {
           <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[#C9A227] transition">
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
               <FileText className="w-8 h-8 text-gray-400 mb-2" />
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-500 text-center px-4 break-all">
                 {pdfFile ? pdfFile.name : "Clica para seleccionar o PDF"}
               </p>
             </div>
@@ -230,7 +230,7 @@ export default function NewBookPage() {
           <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[#C9A227] transition">
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
               <ImageIcon className="w-8 h-8 text-gray-400 mb-2" />
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-500 text-center px-4 break-all">
                 {coverFile ? coverFile.name : "Clica para seleccionar a imagem da capa"}
               </p>
             </div>
@@ -262,16 +262,16 @@ export default function NewBookPage() {
           <div className="text-red-600 text-sm bg-red-50 p-3 rounded-lg">{error}</div>
         )}
 
-        <div className="flex items-center gap-4 pt-4">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 sm:gap-4 pt-4">
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 bg-[#0A2540] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#0A2540]/90 transition disabled:opacity-60"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-[#0A2540] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#0A2540]/90 transition disabled:opacity-60"
           >
             <Upload size={18} />
             {loading ? "A enviar..." : "Adicionar Livro"}
           </button>
-          <Link href="/admin/books" className="text-gray-500 hover:text-gray-700 text-sm font-medium">
+          <Link href="/admin/books" className="text-gray-500 hover:text-gray-700 text-sm font-medium text-center sm:text-left py-2 sm:py-0">
             Cancelar
           </Link>
         </div>
