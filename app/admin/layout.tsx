@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import Sidebar from "@/components/admin/Sidebar";
+import { getCurrentProfile, canAccessAdmin, type Profile } from "@/lib/auth";
 
 export default function AdminLayout({
   children,
@@ -13,6 +14,7 @@ export default function AdminLayout({
   const router = useRouter();
   const pathname = usePathname();
   const [loading, setLoading] = useState(true);
+  const [profile, setProfile] = useState<Profile | null>(null);
 
   useEffect(() => {
     const checkUser = async () => {
@@ -20,14 +22,30 @@ export default function AdminLayout({
         data: { session },
       } = await supabase.auth.getSession();
 
+      // Não logado
       if (!session && pathname !== "/admin/login") {
         router.push("/admin/login");
         return;
       }
 
+      // Já logado e tentou ir ao login
       if (session && pathname === "/admin/login") {
         router.push("/admin");
         return;
+      }
+
+      // Se está logado, buscar perfil e validar permissão
+      if (session && pathname !== "/admin/login") {
+        const currentProfile = await getCurrentProfile();
+
+        if (!currentProfile || !canAccessAdmin(currentProfile.role)) {
+          // Sem permissão → logout e redireciona
+          await supabase.auth.signOut();
+          router.push("/admin/login");
+          return;
+        }
+
+        setProfile(currentProfile);
       }
 
       setLoading(false);
@@ -50,10 +68,8 @@ export default function AdminLayout({
 
   return (
     <div className="flex min-h-screen bg-gray-100">
-      <Sidebar />
-      <main className="flex-1 min-w-0 overflow-auto pt-16 lg:pt-0">
-        {children}
-      </main>
+      <Sidebar profile={profile} />
+      <main className="flex-1 overflow-auto">{children}</main>
     </div>
   );
 }
