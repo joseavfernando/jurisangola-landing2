@@ -15,6 +15,10 @@ export type Profile = {
   avatar_url: string | null;
 };
 
+export function canManageProfiles(role: UserRole) {
+  return ["super_admin", "admin"].includes(role);
+}
+
 export async function getCurrentProfile(): Promise<Profile | null> {
   const {
     data: { user },

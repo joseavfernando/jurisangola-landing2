@@ -9,8 +9,10 @@ import {
   BookOpen,
   Calendar,
   Heart,
+  Users,
   LogOut,
 } from "lucide-react";
+
 import {
   type Profile,
   canManageMessages,
@@ -18,6 +20,7 @@ import {
   canManageActivities,
   canManageDonations,
   canViewDashboard,
+  canManageProfiles,
 } from "@/lib/auth";
 
 type Props = {
@@ -34,6 +37,7 @@ export default function Sidebar({ profile }: Props) {
   };
 
   const allItems = [
+    
     {
       name: "Dashboard",
       href: "/admin",
@@ -63,6 +67,12 @@ export default function Sidebar({ profile }: Props) {
       href: "/admin/donations",
       icon: Heart,
       show: profile ? canManageDonations(profile.role) : false,
+    },
+    {
+      name: "Perfis",
+      href: "/admin/profiles",
+      icon: Users,
+      show: profile ? canManageProfiles(profile.role) : false,
     },
   ];
 
