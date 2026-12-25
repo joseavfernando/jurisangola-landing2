@@ -31,8 +31,8 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A2540] flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-xl">
+    <div className="min-h-svh bg-[#0A2540] flex items-center justify-center px-4">
+      <div className="bg-white rounded-2xl p-6 sm:p-8 w-full max-w-md shadow-xl">
         <div className="text-center mb-8">
           <h1 className="text-2xl font-bold text-[#0A2540]">
             Júris<span className="text-[#C9A227]">Angola</span>

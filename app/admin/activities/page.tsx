@@ -68,11 +68,11 @@ export default function ActivitiesPage() {
   };
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 lg:mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-[#0A2540]">Actividades</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-[#0A2540]">Actividades</h1>
           <p className="text-gray-500 text-sm mt-1">
             Gere as palestras e eventos do JúrisAngola
           </p>
@@ -80,7 +80,7 @@ export default function ActivitiesPage() {
 
         <Link
           href="/admin/activities/new"
-          className="inline-flex items-center gap-2 bg-[#C9A227] text-[#0A2540] px-4 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#b8911f] transition"
+          className="inline-flex items-center justify-center gap-2 bg-[#C9A227] text-[#0A2540] px-4 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#b8911f] transition"
         >
           <Plus size={18} />
           Nova Actividade
@@ -91,7 +91,7 @@ export default function ActivitiesPage() {
       {loading ? (
         <p className="text-gray-600">A carregar actividades...</p>
       ) : activities.length === 0 ? (
-        <div className="bg-white rounded-xl p-12 text-center border border-gray-100">
+        <div className="bg-white rounded-xl p-8 sm:p-12 text-center border border-gray-100">
           <p className="text-gray-500 mb-4">Ainda não existem actividades.</p>
           <Link
             href="/admin/activities/new"
@@ -102,23 +102,23 @@ export default function ActivitiesPage() {
           </Link>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-xl border border-gray-100 overflow-x-auto">
           <table className="w-full text-left">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-600">
+                <th className="px-4 sm:px-6 py-4 text-sm font-semibold text-gray-600">
                   Título
                 </th>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-600 hidden md:table-cell">
+                <th className="px-4 sm:px-6 py-4 text-sm font-semibold text-gray-600 hidden md:table-cell">
                   Local
                 </th>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-600 hidden lg:table-cell">
+                <th className="px-4 sm:px-6 py-4 text-sm font-semibold text-gray-600 hidden lg:table-cell">
                   Data
                 </th>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-600">
+                <th className="px-4 sm:px-6 py-4 text-sm font-semibold text-gray-600">
                   Estado
                 </th>
-                <th className="px-6 py-4 text-sm font-semibold text-gray-600 text-right">
+                <th className="px-4 sm:px-6 py-4 text-sm font-semibold text-gray-600 text-right">
                   Acções
                 </th>
               </tr>
@@ -126,18 +126,18 @@ export default function ActivitiesPage() {
             <tbody className="divide-y divide-gray-100">
               {activities.map((activity) => (
                 <tr key={activity.id} className="hover:bg-gray-50 transition">
-                  <td className="px-6 py-4">
-                    <p className="font-medium text-[#0A2540]">
+                  <td className="px-4 sm:px-6 py-4">
+                    <p className="font-medium text-[#0A2540] break-words">
                       {activity.title}
                     </p>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600 hidden md:table-cell">
+                  <td className="px-4 sm:px-6 py-4 text-sm text-gray-600 hidden md:table-cell">
                     {activity.location || "—"}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-600 hidden lg:table-cell">
+                  <td className="px-4 sm:px-6 py-4 text-sm text-gray-600 hidden lg:table-cell">
                     {formatDate(activity.start_date)}
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 sm:px-6 py-4">
                     <span
                       className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
                         activity.is_published
@@ -148,7 +148,7 @@ export default function ActivitiesPage() {
                       {activity.is_published ? "Publicada" : "Rascunho"}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-4 sm:px-6 py-4">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() =>
