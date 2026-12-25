@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { MessageSquare, BookOpen, Calendar } from "lucide-react";
+import { MessageSquare, BookOpen, Calendar, ArrowRight } from "lucide-react";
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
@@ -11,27 +12,46 @@ export default function AdminDashboard() {
     books: 0,
     activities: 0,
   });
+  const [recentMessages, setRecentMessages] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchStats = async () => {
-      const { count: totalMessages } = await supabase
-        .from("contact_messages")
-        .select("*", { count: "exact", head: true });
-
-      const { count: unreadMessages } = await supabase
-        .from("contact_messages")
-        .select("*", { count: "exact", head: true })
-        .eq("is_read", false);
+    const fetchData = async () => {
+      const [
+        { count: totalMessages },
+        { count: unreadMessages },
+        { count: totalBooks },
+        { count: totalActivities },
+        { data: messages },
+      ] = await Promise.all([
+        supabase
+          .from("contact_messages")
+          .select("*", { count: "exact", head: true }),
+        supabase
+          .from("contact_messages")
+          .select("*", { count: "exact", head: true })
+          .eq("is_read", false),
+        supabase.from("books").select("*", { count: "exact", head: true }),
+        supabase.from("activities").select("*", { count: "exact", head: true }),
+        supabase
+          .from("contact_messages")
+          .select("*")
+          .order("created_at", { ascending: false })
+          .limit(5),
+      ]);
 
       setStats({
         messages: totalMessages || 0,
         unread: unreadMessages || 0,
-        books: 0, // ainda não temos a tabela
-        activities: 0, // ainda não temos a tabela
+        books: totalBooks || 0,
+        activities: totalActivities || 0,
       });
+
+      setRecentMessages(messages || []);
+      setLoading(false);
     };
 
-    fetchStats();
+    fetchData();
   }, []);
 
   const cards = [
@@ -41,6 +61,7 @@ export default function AdminDashboard() {
       subtitle: `${stats.unread} não lidas`,
       icon: MessageSquare,
       color: "bg-blue-50 text-blue-700",
+      href: "/admin/messages",
     },
     {
       title: "Livros",
@@ -48,6 +69,7 @@ export default function AdminDashboard() {
       subtitle: "Na biblioteca",
       icon: BookOpen,
       color: "bg-green-50 text-green-700",
+      href: "/admin/books",
     },
     {
       title: "Actividades",
@@ -55,39 +77,88 @@ export default function AdminDashboard() {
       subtitle: "Registadas",
       icon: Calendar,
       color: "bg-orange-50 text-orange-700",
+      href: "/admin/activities",
     },
   ];
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
+    <div className="p-4 sm:p-6 lg:p-8">
+      <div className="mb-6 lg:mb-8">
         <h1 className="text-2xl font-bold text-[#0A2540]">Dashboard</h1>
         <p className="text-gray-500 mt-1">
           Visão geral do ecossistema JúrisAngola
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 mb-6 lg:mb-10">
         {cards.map((card) => {
           const Icon = card.icon;
           return (
-            <div
+            <Link
               key={card.title}
-              className="bg-white rounded-xl p-6 shadow-sm border border-gray-100"
+              href={card.href}
+              className="bg-white rounded-xl p-5 lg:p-6 shadow-sm border border-gray-100 hover:shadow-md transition"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className={`p-3 rounded-lg ${card.color}`}>
                   <Icon size={22} />
                 </div>
+                <ArrowRight size={16} className="text-gray-300" />
               </div>
               <h3 className="text-sm font-medium text-gray-500">{card.title}</h3>
               <p className="text-3xl font-bold text-[#0A2540] mt-1">
-                {card.value}
+                {loading ? "—" : card.value}
               </p>
               <p className="text-sm text-gray-400 mt-1">{card.subtitle}</p>
-            </div>
+            </Link>
           );
         })}
+      </div>
+
+      {/* Mensagens recentes */}
+      <div className="bg-white rounded-xl border border-gray-100">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-100">
+          <h2 className="font-semibold text-[#0A2540]">Mensagens Recentes</h2>
+          <Link
+            href="/admin/messages"
+            className="text-sm text-[#C9A227] hover:underline font-medium"
+          >
+            Ver todas
+          </Link>
+        </div>
+
+        {loading ? (
+          <p className="p-6 text-gray-500">A carregar...</p>
+        ) : recentMessages.length === 0 ? (
+          <p className="p-6 text-gray-500">Ainda não existem mensagens.</p>
+        ) : (
+          <div className="divide-y divide-gray-100">
+            {recentMessages.map((msg) => (
+              <div key={msg.id} className="px-4 sm:px-6 py-4 hover:bg-gray-50 transition">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <p className="font-medium text-[#0A2540]">{msg.name}</p>
+                      {!msg.is_read && (
+                        <span className="text-xs bg-[#C9A227] text-[#0A2540] px-2 py-0.5 rounded-full font-medium">
+                          Nova
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm text-gray-500 mb-1">{msg.email}</p>
+                    <p className="text-sm text-gray-600 line-clamp-1">
+                      {msg.message}
+                    </p>
+                  </div>
+                  <span className="text-xs text-gray-400 whitespace-nowrap">
+                    {new Date(msg.created_at).toLocaleDateString("pt-AO")}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

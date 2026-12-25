@@ -29,7 +29,7 @@ export default function Header() {
           </div>
 
           {/* Menu Desktop */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -42,7 +42,7 @@ export default function Header() {
           </nav>
 
           {/* Botão CTA Desktop */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <a
               href="/admin/login"
               className="border border-white/40 text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:border-[#C9A227] hover:text-[#C9A227] transition-colors"
@@ -59,7 +59,7 @@ export default function Header() {
 
           {/* Botão Mobile */}
           <button
-            className="md:hidden text-white"
+            className="lg:hidden text-white"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X size={26} /> : <Menu size={26} />}
@@ -69,7 +69,7 @@ export default function Header() {
 
       {/* Menu Mobile */}
       {isOpen && (
-        <div className="md:hidden bg-[#0A2540] border-t border-white/10">
+        <div className="lg:hidden bg-[#0A2540] border-t border-white/10">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <a

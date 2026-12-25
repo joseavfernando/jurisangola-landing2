@@ -36,7 +36,6 @@ export default function AdminLayout({
     checkUser();
   }, [pathname, router]);
 
-  // Página de login não usa o layout com sidebar
   if (pathname === "/admin/login") {
     return <>{children}</>;
   }
@@ -52,7 +51,9 @@ export default function AdminLayout({
   return (
     <div className="flex min-h-screen bg-gray-100">
       <Sidebar />
-      <main className="flex-1 overflow-auto">{children}</main>
+      <main className="flex-1 min-w-0 overflow-auto pt-16 lg:pt-0">
+        {children}
+      </main>
     </div>
   );
 }
