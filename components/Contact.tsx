@@ -43,10 +43,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="py-20 md:py-28 bg-[#F5F7FA]">
+    <section id="contacto" className="py-14 sm:py-20 md:py-28 bg-[#F5F7FA]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0A2540] mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0A2540] mb-4">
             Entre em Contacto
           </h2>
           <div className="w-20 h-1.5 bg-[#C9A227] mx-auto rounded-full mb-6"></div>
@@ -58,7 +58,7 @@ export default function Contact() {
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl p-8 shadow-sm space-y-6"
+          className="bg-white rounded-2xl p-5 sm:p-8 shadow-sm space-y-6"
         >
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">

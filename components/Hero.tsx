@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen flex items-center justify-center bg-[#0A2540] pt-20"
+      className="relative min-h-svh flex items-center justify-center bg-[#0A2540] pt-24 pb-16 md:pt-20 md:pb-0"
     >
       {/* Background decorativo sutil */}
       <div className="absolute inset-0 overflow-hidden">
@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 bg-white/10 text-[#C9A227] text-sm font-medium px-4 py-1.5 rounded-full mb-8">
+        <div className="inline-flex items-center gap-2 bg-white/10 text-[#C9A227] text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 rounded-full mb-8">
           <span className="w-2 h-2 bg-[#C9A227] rounded-full"></span>
           Ecossistema de Educação Jurídica
         </div>

@@ -41,10 +41,10 @@ const items = [
 
 export default function WhatWeDo() {
   return (
-    <section id="o-que-fazemos" className="py-20 md:py-28 bg-[#F5F7FA]">
+    <section id="o-que-fazemos" className="py-14 sm:py-20 md:py-28 bg-[#F5F7FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#0A2540] mb-4">
+        <div className="text-center mb-10 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0A2540] mb-4">
             O que Fazemos
           </h2>
           <div className="w-20 h-1.5 bg-[#C9A227] mx-auto rounded-full"></div>
@@ -54,7 +54,7 @@ export default function WhatWeDo() {
           {items.map((item) => (
             <div
               key={item.title}
-              className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100"
+              className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100"
             >
               <div className="w-12 h-12 bg-[#0A2540]/10 rounded-xl flex items-center justify-center mb-5">
                 <item.icon className="w-6 h-6 text-[#0A2540]" />
