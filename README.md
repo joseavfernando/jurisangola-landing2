@@ -1,16 +1,53 @@
-# JúrisAngola – Landing Page
+# JúrisAngola – Landing Page e Painel Administrativo
 
-Landing page oficial do **JúrisAngola**, um ecossistema de educação e difusão jurídica focado no Direito Angolano.
+Plataforma oficial do **JúrisAngola**, um ecossistema de educação e difusão jurídica focado no Direito Angolano.
 
 > **Slogan:** O Direito Angolano ao alcance de todos
+
+## Funcionalidades
+
+### Área pública
+
+- Página inicial com apresentação do projecto, valores, biblioteca, actividades, doações e formulário de contacto
+- Página de actividades e palestras, com página de detalhe por actividade
+- Biblioteca digital com livros publicados e descarregamento em PDF
+- Formulário de contacto ligado à base de dados
+
+### Área administrativa (`/admin`)
+
+- Login com Supabase Auth
+- Dashboard com estatísticas e mensagens recentes
+- Gestão de mensagens recebidas, com leitura e marcação de lidas
+- Gestão da biblioteca: criar, editar, apagar, publicar e despublicar livros, com upload de PDF e capa
+- Gestão de actividades: criar, editar, apagar, publicar e despublicar
+
+### Responsividade
+
+- Todas as páginas adaptadas a telemóvel, tablet e desktop
+- Menu público com gaveta no telemóvel
+- Sidebar do admin transformada em gaveta com barra de topo em ecrãs pequenos
+- Tabelas do admin escondem colunas secundárias em ecrãs pequenos
+- Leitura de mensagens em ecrã inteiro no telemóvel
 
 ## Tecnologias
 
 - [Next.js 16](https://nextjs.org) (App Router)
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS v4](https://tailwindcss.com)
+- [Supabase](https://supabase.com) (base de dados, autenticação e storage)
 - [Lucide React](https://lucide.dev)
 - [Docker](https://www.docker.com)
+
+## Variáveis de ambiente
+
+Cria um ficheiro `.env.local` na raiz do projecto:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=o_url_do_projecto_supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=a_chave_anonima_do_supabase
+```
+
+Os valores estão no painel do Supabase, em **Project Settings → API**.
 
 ## Como correr localmente
 
@@ -35,15 +72,28 @@ docker compose up --build
 Acede a <http://localhost:3001>.
 
 > A porta 3001 é usada no Docker para não colidir com outros serviços locais na 3000.
+> Depois de alterar código, usa sempre `--build` para a imagem ser reconstruída com as alterações.
 
-## Estrutura do projeto
+## Estrutura do projecto
 
 ```
 .
 ├── app/
-│   ├── layout.tsx      # Layout raiz (html/body, metadata)
-│   ├── page.tsx        # Página principal
-│   └── globals.css     # Estilos globais (Tailwind v4)
+│   ├── layout.tsx              # Layout raiz (html/body, metadata)
+│   ├── page.tsx                # Página principal
+│   ├── globals.css             # Estilos globais (Tailwind v4)
+│   ├── actividades/
+│   │   ├── page.tsx            # Lista de actividades
+│   │   └── [id]/page.tsx       # Detalhe da actividade
+│   ├── biblioteca/
+│   │   └── page.tsx            # Biblioteca digital pública
+│   └── admin/
+│       ├── layout.tsx          # Layout do admin (autenticação + sidebar)
+│       ├── page.tsx            # Dashboard
+│       ├── login/page.tsx      # Login
+│       ├── messages/page.tsx   # Mensagens recebidas
+│       ├── books/              # Gestão de livros (lista, novo, editar)
+│       └── activities/         # Gestão de actividades (lista, nova, editar)
 ├── components/
 │   ├── Header.tsx
 │   ├── Hero.tsx
@@ -54,11 +104,30 @@ Acede a <http://localhost:3001>.
 │   ├── Activities.tsx
 │   ├── Donate.tsx
 │   ├── Contact.tsx
-│   └── Footer.tsx
-├── postcss.config.mjs  # Configuração do Tailwind v4
+│   ├── Footer.tsx
+│   └── admin/
+│       └── Sidebar.tsx         # Navegação do painel administrativo
+├── lib/
+│   └── supabase.ts             # Cliente Supabase
+├── postcss.config.mjs          # Configuração do Tailwind v4
 ├── Dockerfile
 └── docker-compose.yml
 ```
+
+## Base de dados (Supabase)
+
+Tabelas utilizadas:
+
+| Tabela | Descrição |
+| --- | --- |
+| `contact_messages` | Mensagens do formulário de contacto |
+| `books` | Livros da biblioteca |
+| `book_categories` | Categorias dos livros |
+| `activities` | Actividades e palestras |
+
+Storage: bucket `books`, com as pastas `files` (PDFs) e `covers` (capas).
+
+A autenticação do admin usa Supabase Auth com email e palavra-passe.
 
 ## Scripts disponíveis
 
@@ -71,8 +140,12 @@ Acede a <http://localhost:3001>.
 
 ## Deploy
 
-A forma recomendada de fazer deploy desta aplicação é na [Vercel](https://vercel.com).
+O deploy é feito na [Vercel](https://vercel.com), ligado ao repositório do GitHub:
+
+- Push ou merge na branch `main` faz deploy automático para produção
+- Branches e Pull Requests geram um link de preview para testar antes do merge
+- As variáveis de ambiente têm de estar configuradas na Vercel, em **Settings → Environment Variables**
 
 ## Autor
 
-Projeto desenvolvido no âmbito do **JúrisAngola**.
+Projecto desenvolvido no âmbito do **JúrisAngola**.
