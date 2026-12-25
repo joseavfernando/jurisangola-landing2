@@ -2,6 +2,7 @@
   "name": "jurisangola-landing2",
   "version": "0.1.0",
   "private": true,
+  "author": "José fernando",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

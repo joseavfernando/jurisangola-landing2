@@ -11,7 +11,7 @@ export default function Header() {
   { name: "Sobre", href: "/#sobre" },
   { name: "O que Fazemos", href: "/#o-que-fazemos" },
   { name: "Actividades", href: "/actividades" },
-  { name: "Biblioteca", href: "/#biblioteca" },
+  { name: "Biblioteca", href: "/biblioteca" },
   { name: "Doações", href: "/#doacoes" },
   { name: "Contacto", href: "/#contacto" },
 ];
