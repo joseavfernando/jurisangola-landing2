@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { ArrowLeft, Trash2, Upload, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, Trash2, Upload, Image as ImageIcon, X } from "lucide-react";
+
+type ActivityImage = {
+  id: string;
+  image_url: string;
+  caption: string | null;
+};
 
 export default function EditActivityPage() {
   const router = useRouter();
@@ -15,6 +21,9 @@ export default function EditActivityPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [coverFile, setCoverFile] = useState<File | null>(null);
+  const [galleryFiles, setGalleryFiles] = useState<FileList | null>(null);
+  const [images, setImages] = useState<ActivityImage[]>([]);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -25,6 +34,15 @@ export default function EditActivityPage() {
     is_published: false,
     cover_image: "",
   });
+
+  const fetchImages = async () => {
+    const { data } = await supabase
+      .from("activity_images")
+      .select("*")
+      .eq("activity_id", id)
+      .order("created_at", { ascending: true });
+    setImages(data || []);
+  };
 
   useEffect(() => {
     const fetchActivity = async () => {
@@ -57,6 +75,8 @@ export default function EditActivityPage() {
         is_published: data.is_published || false,
         cover_image: data.cover_image || "",
       });
+
+      await fetchImages();
       setLoading(false);
     };
 
@@ -74,9 +94,9 @@ export default function EditActivityPage() {
     }));
   };
 
-  const uploadCover = async (file: File) => {
+  const uploadFile = async (file: File, folder: string) => {
     const fileExt = file.name.split(".").pop();
-    const fileName = `covers/${Date.now()}-${Math.random()
+    const fileName = `${folder}/${Date.now()}-${Math.random()
       .toString(36)
       .substring(2)}.${fileExt}`;
 
@@ -93,6 +113,38 @@ export default function EditActivityPage() {
     return data.publicUrl;
   };
 
+  const handleUploadGallery = async () => {
+    if (!galleryFiles || galleryFiles.length === 0) return;
+
+    setUploadingGallery(true);
+    try {
+      for (const file of Array.from(galleryFiles)) {
+        const url = await uploadFile(file, "gallery");
+        await supabase.from("activity_images").insert([
+          {
+            activity_id: id,
+            image_url: url,
+          },
+        ]);
+      }
+      setGalleryFiles(null);
+      await fetchImages();
+    } catch (err) {
+      console.error(err);
+      setError("Erro ao enviar imagens da galeria.");
+    } finally {
+      setUploadingGallery(false);
+    }
+  };
+
+  const handleDeleteImage = async (imageId: string) => {
+    const confirmDelete = confirm("Apagar esta imagem?");
+    if (!confirmDelete) return;
+
+    await supabase.from("activity_images").delete().eq("id", imageId);
+    setImages((prev) => prev.filter((img) => img.id !== imageId));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -102,7 +154,7 @@ export default function EditActivityPage() {
       let coverUrl = formData.cover_image;
 
       if (coverFile) {
-        coverUrl = await uploadCover(coverFile);
+        coverUrl = await uploadFile(coverFile, "covers");
       }
 
       const { error } = await supabase
@@ -136,12 +188,10 @@ export default function EditActivityPage() {
     if (!confirmDelete) return;
 
     const { error } = await supabase.from("activities").delete().eq("id", id);
-
     if (error) {
       setError("Erro ao apagar a actividade.");
       return;
     }
-
     router.push("/admin/activities");
   };
 
@@ -172,44 +222,38 @@ export default function EditActivityPage() {
       >
         {/* Título */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Título *
-          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">Título *</label>
           <input
             type="text"
             name="title"
             required
             value={formData.title}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
           />
         </div>
 
         {/* Descrição */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Descrição
-          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">Descrição</label>
           <textarea
             name="description"
             rows={4}
             value={formData.description}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent resize-none"
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] resize-none"
           />
         </div>
 
         {/* Local */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Local
-          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">Local</label>
           <input
             type="text"
             name="location"
             value={formData.location}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
           />
         </div>
 
@@ -225,10 +269,9 @@ export default function EditActivityPage() {
               required
               value={formData.start_date}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
             />
           </div>
-
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Data e Hora de Fim
@@ -238,36 +281,28 @@ export default function EditActivityPage() {
               name="end_date"
               value={formData.end_date}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227] focus:border-transparent"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C9A227]"
             />
           </div>
         </div>
 
-        {/* Imagem de Capa */}
+        {/* Capa */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Imagem de Capa
           </label>
-
           {formData.cover_image && !coverFile && (
-            <div className="mb-3">
-              <img
-                src={formData.cover_image}
-                alt="Capa actual"
-                className="w-full max-w-xs h-40 object-cover rounded-lg border"
-              />
-            </div>
+            <img
+              src={formData.cover_image}
+              alt="Capa"
+              className="w-full max-w-xs h-40 object-cover rounded-lg border mb-3"
+            />
           )}
-
-          <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[#C9A227] transition">
-            <div className="flex flex-col items-center justify-center">
-              <ImageIcon className="w-7 h-7 text-gray-400 mb-1" />
-              <p className="text-sm text-gray-500">
-                {coverFile
-                  ? coverFile.name
-                  : "Clica para substituir a imagem de capa"}
-              </p>
-            </div>
+          <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[#C9A227] transition">
+            <ImageIcon className="w-7 h-7 text-gray-400 mb-1" />
+            <p className="text-sm text-gray-500">
+              {coverFile ? coverFile.name : "Clica para substituir a capa"}
+            </p>
             <input
               type="file"
               accept="image/*"
@@ -275,6 +310,63 @@ export default function EditActivityPage() {
               onChange={(e) => setCoverFile(e.target.files?.[0] || null)}
             />
           </label>
+        </div>
+
+        {/* Galeria */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-3">
+            Galeria de Imagens
+          </label>
+
+          {images.length > 0 && (
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+              {images.map((img) => (
+                <div key={img.id} className="relative group">
+                  <img
+                    src={img.image_url}
+                    alt=""
+                    className="w-full h-28 object-cover rounded-lg border"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteImage(img.id)}
+                    className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="flex flex-col sm:flex-row gap-3">
+            <label className="flex-1 flex flex-col items-center justify-center h-24 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-[#C9A227] transition">
+              <ImageIcon className="w-6 h-6 text-gray-400 mb-1" />
+              <p className="text-xs text-gray-500">
+                {galleryFiles
+                  ? `${galleryFiles.length} ficheiro(s) seleccionado(s)`
+                  : "Seleccionar imagens"}
+              </p>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => setGalleryFiles(e.target.files)}
+              />
+            </label>
+
+            {galleryFiles && galleryFiles.length > 0 && (
+              <button
+                type="button"
+                onClick={handleUploadGallery}
+                disabled={uploadingGallery}
+                className="px-4 py-2 bg-[#C9A227] text-[#0A2540] rounded-lg text-sm font-medium hover:bg-[#b8911f] transition disabled:opacity-60"
+              >
+                {uploadingGallery ? "A enviar..." : "Enviar Imagens"}
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Publicar */}
@@ -293,12 +385,9 @@ export default function EditActivityPage() {
         </div>
 
         {error && (
-          <div className="text-red-600 text-sm bg-red-50 p-3 rounded-lg">
-            {error}
-          </div>
+          <div className="text-red-600 text-sm bg-red-50 p-3 rounded-lg">{error}</div>
         )}
 
-        {/* Botões */}
         <div className="flex items-center justify-between pt-4">
           <div className="flex items-center gap-4">
             <button
@@ -309,7 +398,6 @@ export default function EditActivityPage() {
               <Upload size={18} />
               {saving ? "A guardar..." : "Guardar Alterações"}
             </button>
-
             <Link
               href="/admin/activities"
               className="text-gray-500 hover:text-gray-700 text-sm font-medium"
