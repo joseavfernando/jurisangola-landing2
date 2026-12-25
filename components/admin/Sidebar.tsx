@@ -12,13 +12,16 @@ import {
   LogOut,
   Menu,
   X,
+  Heart
 } from "lucide-react";
+
 
 const menuItems = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { name: "Mensagens", href: "/admin/messages", icon: MessageSquare },
   { name: "Biblioteca", href: "/admin/books", icon: BookOpen },
   { name: "Actividades", href: "/admin/activities", icon: Calendar },
+  { name: "Doações", href: "/admin/donations", icon: Heart },
 ];
 
 export default function Sidebar() {

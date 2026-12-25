@@ -44,7 +44,7 @@ export default function Hero() {
             Conhecer o Projeto
           </a>
           <a
-            href="#doacoes"
+            href="/doacoes"
             className="w-full sm:w-auto border-2 border-white/30 text-white px-8 py-3.5 rounded-lg font-semibold text-base hover:bg-white/10 transition-colors"
           >
             Apoiar o Projeto

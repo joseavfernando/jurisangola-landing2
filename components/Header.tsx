@@ -12,8 +12,8 @@ export default function Header() {
   { name: "O que Fazemos", href: "/#o-que-fazemos" },
   { name: "Actividades", href: "/actividades" },
   { name: "Biblioteca", href: "/biblioteca" },
-  { name: "Doações", href: "/#doacoes" },
   { name: "Contacto", href: "/#contacto" },
+  { name: "Doações", href: "/doacoes" },
 ];
 
   return (
@@ -50,7 +50,7 @@ export default function Header() {
               Entrar
             </a>
             <a
-              href="#doacoes"
+              href="/doacoes"
               className="bg-[#C9A227] text-[#0A2540] px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-[#b8911f] transition-colors"
             >
               Apoiar o Projeto
@@ -89,7 +89,7 @@ export default function Header() {
               Entrar
             </a>
             <a
-              href="#doacoes"
+              href="/doacoes"
               onClick={() => setIsOpen(false)}
               className="block mt-4 bg-[#C9A227] text-[#0A2540] text-center px-5 py-3 rounded-lg font-semibold"
             >

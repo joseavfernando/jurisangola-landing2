@@ -16,7 +16,7 @@ export default function Footer() {
             <a href="#sobre" className="text-white/70 hover:text-[#C9A227] transition-colors">Sobre</a>
             <a href="#o-que-fazemos" className="text-white/70 hover:text-[#C9A227] transition-colors">O que Fazemos</a>
             <a href="#biblioteca" className="text-white/70 hover:text-[#C9A227] transition-colors">Biblioteca</a>
-            <a href="#doacoes" className="text-white/70 hover:text-[#C9A227] transition-colors">Doações</a>
+            <a href="/doacoes" className="text-white/70 hover:text-[#C9A227] transition-colors">Doações</a>
             <a href="#contacto" className="text-white/70 hover:text-[#C9A227] transition-colors">Contacto</a>
           </div>
         </div>
