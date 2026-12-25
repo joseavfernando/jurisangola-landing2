@@ -33,11 +33,11 @@ export default async function ActividadesPage() {
     <>
       <Header />
 
-      <main className="pt-20 min-h-screen bg-[#F5F7FA]">
+      <main className="pt-16 md:pt-20 min-h-screen bg-[#F5F7FA]">
         {/* Hero */}
-        <section className="bg-[#0A2540] py-16">
+        <section className="bg-[#0A2540] py-12 sm:py-16">
           <div className="max-w-5xl mx-auto px-4 text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4">
               Actividades e Palestras
             </h1>
             <p className="text-white/70 max-w-2xl mx-auto">
@@ -48,9 +48,9 @@ export default async function ActividadesPage() {
         </section>
 
         {/* Lista */}
-        <section className="max-w-5xl mx-auto px-4 py-16">
+        <section className="max-w-5xl mx-auto px-4 py-10 sm:py-16">
           {activities.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center">
+            <div className="bg-white rounded-2xl p-8 sm:p-12 text-center">
               <p className="text-gray-500">
                 Ainda não existem actividades publicadas.
               </p>
@@ -61,9 +61,9 @@ export default async function ActividadesPage() {
                 <Link
                   key={activity.id}
                   href={`/actividades/${activity.id}`}
-                  className="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition group"
+                  className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 hover:shadow-md transition group"
                 >
-                  <div className="flex items-center gap-2 text-sm text-[#C9A227] font-medium mb-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#C9A227] font-medium mb-3">
                     <span>{formatDate(activity.start_date)}</span>
                     {activity.location && (
                       <>
