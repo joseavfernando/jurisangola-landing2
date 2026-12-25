@@ -69,7 +69,7 @@ export default function AdminLayout({
   return (
     <div className="flex min-h-screen bg-gray-100">
       <Sidebar profile={profile} />
-      <main className="flex-1 overflow-auto">{children}</main>
+      <main className="min-w-0 flex-1 overflow-auto pt-14 md:pt-0">{children}</main>
     </div>
   );
 }
