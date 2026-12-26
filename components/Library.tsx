@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Library() {
   return (
     <section id="biblioteca" className="py-14 sm:py-20 md:py-28 bg-[#0A2540]">
@@ -8,14 +10,17 @@ export default function Library() {
         <div className="w-20 h-1.5 bg-[#C9A227] mx-auto rounded-full mb-8"></div>
 
         <p className="text-base sm:text-lg text-white/80 leading-relaxed mb-8 max-w-2xl mx-auto">
-          Em breve, o JúrisAngola terá uma biblioteca digital dedicada ao Direito
-          Angolano e Internacional. O objectivo é disponibilizar materiais de
-          qualidade e, no futuro, permitir a publicação de obras jurídicas.
+          O JúrisAngola tem uma biblioteca digital dedicada ao Direito
+          Angolano e Internacional, com obras e materiais jurídicos
+          disponíveis para leitura e descarga gratuita.
         </p>
 
-        <span className="inline-block bg-white/10 text-[#C9A227] font-medium px-6 py-3 rounded-lg">
-          Em breve disponível
-        </span>
+        <Link
+          href="/biblioteca"
+          className="inline-block bg-[#C9A227] text-[#0A2540] font-semibold px-6 py-3 rounded-lg transition-opacity hover:opacity-90"
+        >
+          Explorar a Biblioteca
+        </Link>
       </div>
     </section>
   );
