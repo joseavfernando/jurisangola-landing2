@@ -23,7 +23,7 @@ export default function Header() {
           
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a href="#inicio" className="text-white text-xl md:text-2xl font-bold tracking-tight">
+            <a href="/" className="text-white text-xl md:text-2xl font-bold tracking-tight">
               Júris<span className="text-[#C9A227]">Angola</span>
             </a>
           </div>
